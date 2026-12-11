@@ -2,7 +2,7 @@
 
 **.NET 8 SingleFile, .NET Assembly (WPF/WinForms/Console) & Native PE64 (x64) Software Protection Suite** — built from scratch in **C# (.NET 8 + AsmResolver)** and **C++20 (x64)**.
 
-Designed specifically for production applications like **ToprakExternal** (`PublishSingleFile` + WPF + Direct3D11/ImGui.NET + embedded licensing) as well as native Windows x64 PE binaries, **without dropping plaintext executables to `%TEMP%`**.
+Designed specifically for production applications (`PublishSingleFile` + WPF + Direct3D11/ImGui.NET + embedded licensing) as well as native Windows x64 PE binaries, **without dropping plaintext executables to `%TEMP%`**.
 
 ---
 
@@ -64,17 +64,6 @@ build.ps1                        # Tek komutla C++20 + .NET 8 derleme, test ve p
 ```
 Çıktılar `release\` klasöründe (`VMProtector.exe` ve `vmp-cli.exe`) ve kök dizinde üretilir.
 
-### CLI Kullanımı
-```powershell
-# Hedef binary analizi (PE bölümleri, Shannon entropisi, VM uyumlu metot sayısı)
-.\vmp-cli.exe inspect ToprakExternal_Client.exe
-
-# ToprakExternal Maximum profiliyle koruma (.NET 8 SingleFile Stage-2 + VM + ChaCha20)
-.\vmp-cli.exe protect ToprakExternal_Client.exe -o ToprakExternal_Client_vmp.exe --preset toprak
-
-# Native x64 C/C++ EXE koruma
-.\vmp-cli.exe protect MyNativeApp.exe -o MyNativeApp_vmp.exe --preset native
-```
 
 ### GUI Kullanımı
 `VMProtector.exe` uygulamasını açıp `.exe` veya `.dll` dosyasını pencereye sürükleyip bırakın, profil seçin ve **KORUMAYI BAŞLAT** butonuna basın.
